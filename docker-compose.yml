@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  my-site:
+    image: vizitka:v1           # Используем твой собранный образ
+    container_name: dima-compose
+    ports:
+      - "9000:80"               # Прокидываем порты
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html # Тот самый -v (ОТКУДА:КУДА)
+    restart: always             # Автозапуск при перезагрузке VPS
